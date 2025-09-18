@@ -1,0 +1,25 @@
+services:
+  db:
+    container_name: socialmediadb
+    image: postgres
+
+    environment:
+      POSTGRES_USER: seer
+      POSTGRES_PASSWORD: 54304
+      PGDATA: /data/postgres
+
+    volumes:
+      - db:/data/postgres
+
+    ports:
+      - "5432:5432"
+    networks:
+      - db
+    restart: unless-stopped
+
+networks:
+  db:
+    driver: bridge
+
+volumes:
+  db:

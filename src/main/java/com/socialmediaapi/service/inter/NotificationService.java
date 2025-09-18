@@ -1,0 +1,19 @@
+package com.socialmediaapi.service.inter;
+
+import com.socialmediaapi.entity.Notification;
+import com.socialmediaapi.model.NotificationDto;
+import com.socialmediaapi.model.NotificationRegistrationDto;
+import org.springframework.data.domain.Page;
+
+public interface NotificationService {
+
+    NotificationDto saveNotif(NotificationRegistrationDto notificationRegistrationDto);
+    Boolean deleteNotifById(Long notifId);
+    Boolean deleteNotifByUserId(Long userId);
+    Boolean deleteNotifByUserEmail(String userEmail);
+    NotificationDto updateNotifById(Long notifId, Notification notification);
+    NotificationDto getNotifById(Long notifId);
+    Page<NotificationDto> getAllNotif(Integer page, Integer size);
+    Page<NotificationDto> getAllNotifByUserId(Long userId,Integer page,Integer size);
+    Page<NotificationDto> getAllNotifByUserEmail(String userEmail,Integer page,Integer size);
+}
